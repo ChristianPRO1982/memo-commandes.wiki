@@ -1,4 +1,4 @@
-```
+```yml
 services:
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.1
