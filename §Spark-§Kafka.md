@@ -34,3 +34,21 @@ docker exec -d spark /opt/spark/bin/spark-class org.apache.spark.deploy.worker.W
   --memory 2g \
   --webui-port 8082
 ```
+
+> Préparer les droits + dossiers (host)
+```bash
+mkdir -p data/checkpoints/silver_sensor_data_kafka data/delta/silver
+chmod -R a+rwX data
+```
+
+> lancer un job
+```bash
+docker exec -it spark /opt/spark/bin/spark-submit \
+  --master spark://localhost:7077 \
+  --packages io.delta:delta-spark_2.12:3.2.0,org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1 \
+  --conf "spark.jars.ivy=/tmp/ivy2" \
+  --conf "spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension" \
+  --conf "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog" \
+  /opt/spark/work-dir/jobs/silver_from_kafka_streaming.py
+```
+**Note :** on voit les jobs avancer dans l'interface de Spark
