@@ -41,7 +41,7 @@ mkdir -p data/checkpoints/silver_sensor_data_kafka data/delta/silver
 chmod -R a+rwX data
 ```
 
-> lancer un job
+> lancer un job dans un premier terminal
 ```bash
 docker exec -it spark /opt/spark/bin/spark-submit \
   --master spark://localhost:7077 \
@@ -51,4 +51,16 @@ docker exec -it spark /opt/spark/bin/spark-submit \
   --conf "spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog" \
   /opt/spark/work-dir/jobs/silver_from_kafka_streaming.py
 ```
-**Note :** on voit les jobs avancer dans l'interface de Spark
+**Note :** on voit les jobs avancer dans l'interface de Spark il ne faut pas qu'il soit au statut "completed"
+
+> lancer des messages fictifs dans un deuxième terminal :
+```bash
+docker exec -it kafka kafka-console-producer \
+  --bootstrap-server kafka:9092 \
+  --topic iot_sensor
+```
+```json
+docker exec -it kafka kafka-console-producer \
+{"sensor_id":"S-701","temperature":22.5,"humidity":39.9,"event_time":"2025-12-19 10:00:00"}
+{"sensor_id":"S-702","temperature":30.8,"humidity":29.1,"event_time":"2025-12-19 10:00:02"}
+```
