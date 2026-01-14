@@ -11,17 +11,85 @@ docker compose exec terraform sh
 
 ## terraform
 > se mettre dans le répertoire des scripts Terraform
+
+Initialise un projet Terraform (providers, backend, modules)
 ```bash
 terraform init
 ```
+
+Ré-initialise complètement (utile si backend ou providers changent)
+```bash
+terraform init -reconfigure
+```
+
+Vérifie la syntaxe et la cohérence des fichiers `.tf`
+```bash
+terraform validate
+```
+
+Reformate automatiquement le code Terraform (bonne pratique CI)
+```bash
+terraform fmt -recursive
+```
+
+Montre le plan d’exécution sans rien appliquer
 ```bash
 terraform plan
 ```
+
+Plan avec un fichier de variables explicite
+```bash
+terraform plan -var-file="dev.tfvars"
+```
+
+Sauvegarde le plan (recommandé en CI/CD)
+```bash
+terraform plan -out=tfplan
+```
+
+Applique le plan interactif
 ```bash
 terraform apply
 ```
+
+Applique sans confirmation (CI/CD)
+```bash
+terraform apply -auto-approve
+```
+
+Applique un plan déjà validé
+```bash
+terraform apply tfplan
+```
+
+Détruit toutes les ressources gérées
 ```bash
 terraform destroy
+```
+
+Destruction sans confirmation (pipeline only)
+```bash
+terraform destroy -auto-approve
+```
+
+Liste les ressources connues par Terraform
+```bash
+terraform state list
+```
+
+Liste toutes les variables connues
+```bash
+terraform console
+```
+
+Affiche les outputs
+```bash
+terraform output
+```
+
+Supprime le cache local Terraform
+```bash
+rm -rf .terraform .terraform.lock.hcl
 ```
 
 ## AZURE
