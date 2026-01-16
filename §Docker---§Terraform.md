@@ -111,6 +111,16 @@ quels abonnements sont liés à mon compte :
 az account list --output table
 ```
 
+comment uploadé une image docker sur une ressource ACR :
+```bash
+az login
+az acr login -n acrnyctaxidev
+
+docker build -t nyc-taxi-pipeline:latest .
+docker tag nyc-taxi-pipeline:latest acrnyctaxidev.azurecr.io/nyc-taxi-pipeline:latest
+docker push acrnyctaxidev.azurecr.io/nyc-taxi-pipeline:latest
+```
+
 ### Azure à l'intérieur du docker
 
 pour que docker utilise le login Azure :
