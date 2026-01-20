@@ -2,15 +2,33 @@
 ######
 # PJ #
 ######
+
 # CLEAN & APT UPDATE
 alias pj_apt="clear && sudo apt autoremove --purge && sudo apt autoclean && sudo apt clean && sudo snap refresh && clear && sudo apt update -y && sudo apt full-upgrade -y && clear"
 alias pj_apt_dont_clear="clear && sudo apt autoremove --purge && sudo apt autoclean && sudo snap refresh && sudo apt update && sudo apt upgrade"
+
 # OLD
 alias pj_venv="python3 -m venv venv && source venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt"
+
 # UV
 alias uvpc="clear && uv run pre-commit run --all-files"
 alias uvdj="uv run python manage.py runserver"
 alias uvup="uv run pre-commit autoupdate && uv run pre-commit migrate-config"
+alias uvci='set -e; \
+  clear && \
+  uv run ruff check . && \
+  uv run ruff format --check . && \
+  uv run pytest -q'
+alias uvci_v='set -e; \
+  clear && \
+  uv run ruff check . && \
+  uv run ruff format --check . && \
+  uv run coverage run -m pytest && \
+  uv run coverage report -m \
+  uv run pytest'
+
+
+
 # DOCKER
 alias dd="docker compose down"
 alias ddu="docker compose down && docker compose up -d"
@@ -18,4 +36,12 @@ alias du="docker compose up -d"
 alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 alias pj_prune="docker volume prune && docker image prune && docker system prune"
 alias pj_sql="/home/christianpro1982/sqldeveloper_rpm/opt/sqldeveloper/sqldeveloper.sh"
+
+if [ -f "$HOME/snap/code/214/.local/share/../bin/env" ]; then
+    . "$HOME/snap/code/214/.local/share/../bin/env"
+    export PATH="$HOME/snap/code/214/.local/bin:$PATH"
+fi
+
+. "$HOME/snap/code/217/.local/share/../bin/env"
+export PATH="$HOME/.local/bin:$PATH"
 ```
