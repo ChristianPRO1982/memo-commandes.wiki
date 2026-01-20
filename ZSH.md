@@ -21,6 +21,7 @@ alias uvcip='[[ -t 1 ]] && clear; uv run ruff check . && uv run ruff format --ch
 alias dd="docker compose down"
 alias ddu="docker compose down && docker compose up -d"
 alias du="docker compose up -d"
+alias ddub="docker compose down --remove-orphans && docker compose up -d --build"
 alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 alias pj_prune="docker volume prune && docker image prune && docker system prune"
 alias pj_sql="/home/christianpro1982/sqldeveloper_rpm/opt/sqldeveloper/sqldeveloper.sh"
