@@ -14,20 +14,8 @@ alias pj_venv="python3 -m venv venv && source venv/bin/activate && pip install -
 alias uvpc="clear && uv run pre-commit run --all-files"
 alias uvdj="uv run python manage.py runserver"
 alias uvup="uv run pre-commit autoupdate && uv run pre-commit migrate-config"
-alias uvci='set -e; \
-  clear && \
-  uv run ruff check . && \
-  uv run ruff format --check . && \
-  uv run pytest -q'
-alias uvci_v='set -e; \
-  clear && \
-  uv run ruff check . && \
-  uv run ruff format --check . && \
-  uv run coverage run -m pytest && \
-  uv run coverage report -m \
-  uv run pytest'
-
-
+alias uvci='[[ -t 1 ]] && clear; uv run ruff check . && uv run ruff format --check . && uv run pytest -q'
+alias uvcip='[[ -t 1 ]] && clear; uv run ruff check . && uv run ruff format --check . && uv run coverage run -m pytest && uv run coverage report -m && uv run pytest -q'
 
 # DOCKER
 alias dd="docker compose down"
