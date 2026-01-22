@@ -3,6 +3,8 @@
 # PJ #
 ######
 
+alias pj_alias="cat ~/.zshrc | grep alias"
+
 # CLEAN & APT UPDATE
 alias pj_apt="clear && sudo apt autoremove --purge && sudo apt autoclean && sudo apt clean && sudo snap refresh && clear && sudo apt update -y && sudo apt full-upgrade -y && clear"
 alias pj_apt_dont_clear="clear && sudo apt autoremove --purge && sudo apt autoclean && sudo snap refresh && sudo apt update && sudo apt upgrade"
