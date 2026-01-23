@@ -16,7 +16,7 @@ alias pj_venv="python3 -m venv venv && source venv/bin/activate && pip install -
 alias uvpc="clear && uv run pre-commit run --all-files"
 alias uvdj="uv run python manage.py runserver"
 alias uvup="uv run pre-commit autoupdate && uv run pre-commit migrate-config"
-alias uvci="uv run ruff check . && uv run ruff format --check . && uv run pytest -q"
+alias uvci="uv run ruff check . && uv run ruff format --check . && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run pytest -q"
 alias uvcir="uv run ruff check . && uv run ruff format --check ."
 alias uvcic="uv run coverage run -m pytest && uv run coverage report -m"
 alias uvcip="uv run pytest"
