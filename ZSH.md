@@ -21,7 +21,7 @@ alias uvci="uv run ruff check . && uv run ruff format --check . && PYTEST_DISABL
 alias uvcir="uv run ruff check . && uv run ruff format --check ."
 alias uvcic="uv run coverage run -m pytest && uv run coverage report -m"
 alias uvcip="uv run pytest"
-alias uvrf="ruff format ."
+alias uvrf="uv run ruff format ."
 
 # DOCKER
 alias dd="docker compose down"
