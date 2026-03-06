@@ -14,14 +14,15 @@ alias pj_upd_dbeaver='sudo snap refresh dbeaver-ce --classic && dbeaver-ce --ver
 alias pj_venv="python3 -m venv venv && source venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt"
 
 # UV
-alias uvpc="clear && uv run pre-commit run --all-files"
-alias uvdj="uv run python manage.py runserver"
-alias uvup="uv run pre-commit autoupdate && uv run pre-commit migrate-config"
-alias uvci="uv run ruff check . && uv run ruff format --check . && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run pytest -q"
-alias uvcir="uv run ruff check . && uv run ruff format --check ."
-alias uvcic="uv run coverage run -m pytest && uv run coverage report -m"
-alias uvcip="uv run pytest"
-alias uvrf="uv run ruff format ."
+alias uvpc="clear && uv run pre-commit run --all-files" # Clear the terminal then run all pre-commit hooks on every file
+alias uvdj="uv run python manage.py runserver" # Start the Django development server using uv environment
+alias uvup="uv run pre-commit autoupdate && uv run pre-commit migrate-config" # Update pre-commit hooks to the latest versions and migrate config if needed
+alias uvci="uv run ruff check . && uv run ruff format --check . && uv run pytest -q" # Full CI-like check: lint code, verify formatting, then run tests quietly
+alias uvciqe="uv run ruff check . && uv run ruff format --check . && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run pytest -q" # Same CI check but disable pytest plugin autoload for faster and cleaner test runs
+alias uvcir="uv run ruff check . && uv run ruff format --check ." # CI partial check: lint + formatting verification only (no tests)
+alias uvcic="uv run coverage run -m pytest && uv run coverage report -m" # Run tests with coverage measurement and display missing lines in report
+alias uvcip="uv run pytest" # Run pytest normally (no quiet mode)
+alias uvrf="uv run ruff format ." # Automatically format the entire project using Ruff formatter
 
 # DOCKER
 alias dd="docker compose down"
