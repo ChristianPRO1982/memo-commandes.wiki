@@ -14,6 +14,7 @@ alias pj_upd_dbeaver='sudo snap refresh dbeaver-ce --classic && dbeaver-ce --ver
 alias pj_venv="python3 -m venv venv && source venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt"
 
 # UV
+alias uvbm="uv version --bump major" # Create a major version, ex : 1.4.1 => 2.0.0
 alias uvpc="clear && uv run pre-commit run --all-files" # Clear the terminal then run all pre-commit hooks on every file
 alias uvdj="uv run python manage.py runserver" # Start the Django development server using uv environment
 alias uvup="uv run pre-commit autoupdate && uv run pre-commit migrate-config" # Update pre-commit hooks to the latest versions and migrate config if needed
