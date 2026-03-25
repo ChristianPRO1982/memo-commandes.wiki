@@ -34,7 +34,19 @@ alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 alias dpsa='docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 alias pj_prune="docker volume prune && docker image prune && docker system prune"
 alias pj_sql="/home/christianpro1982/sqldeveloper_rpm/opt/sqldeveloper/sqldeveloper.sh"
+
+# cARThographie
 alias ddupgc="cd /home/christianpro1982/Documents/cARThographie/cARThographie/opt/stacks/data/pg-carthographie && docker compose down && docker compose up -d"
+alias cdca="cd /home/christianpro1982/Documents/cARThographie"
+alias cdls="cdca && cd lyrics-slide-show"
+alias cdam="cdca && cd animation-messe"
+alias cdqe="cdca && cd quiz-engine"
+alias cdbu="cdca && cd blind-up"
+alias cdas="cdca && cd audio-splitter"
+alias cdcl="cdca && cd clavis"
+alias cdma="cdca && cd Maestral"
+alias cdcart="cdca && cd cARThographie"
+
 
 if [ -f "$HOME/snap/code/214/.local/share/../bin/env" ]; then
     . "$HOME/snap/code/214/.local/share/../bin/env"
