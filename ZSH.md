@@ -37,6 +37,7 @@ alias pj_sql="/home/christianpro1982/sqldeveloper_rpm/opt/sqldeveloper/sqldevelo
 
 # cARThographie
 alias ddupgc="cd /home/christianpro1982/Documents/cARThographie/cARThographie/opt/stacks/data/pg-carthographie && docker compose down && docker compose up -d"
+alias ddublss="docker compose -f compose.yaml -f compose.dev.yaml up --build"
 alias cdca="cd /home/christianpro1982/Documents/cARThographie"
 alias cdls="cdca && cd lyrics-slide-show"
 alias cdam="cdca && cd animation-messe"
