@@ -14,6 +14,11 @@ docker exec -it <docker instance> psql -U <user> -d <DB create by docker>
 
 ## une fois connecté
 
+> sortir
+```postgres
+\q
+```
+
 > voir tous les schémas
 ```postgres
 \dn
@@ -27,4 +32,9 @@ docker exec -it <docker instance> psql -U <user> -d <DB create by docker>
 > voir tous les schémas
 ```postgres
 \dt *.*
+```
+
+> voir tous les utililsateurs
+```postgres
+\du
 ```
