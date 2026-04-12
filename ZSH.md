@@ -47,6 +47,9 @@ alias cdas="cdca && cd audio-splitter"
 alias cdcl="cdca && cd clavis"
 alias cdma="cdca && cd Maestral"
 alias cdcart="cdca && cd cARThographie"
+alias djmsg='docker compose -f compose.yaml -f compose.dev.yaml run --rm web python manage.py makemessages -l fr -l en'
+alias djcompile='docker compose -f compose.yaml -f compose.dev.yaml run --rm web python manage.py compilemessages'
+alias dji18n='djmsg && djcompile'
 
 
 if [ -f "$HOME/snap/code/214/.local/share/../bin/env" ]; then
