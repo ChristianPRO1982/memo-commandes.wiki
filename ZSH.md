@@ -48,6 +48,10 @@ alias cdcl="cdca && cd clavis"
 alias cdma="cdca && cd Maestral"
 alias cdcart="cdca && cd cARThographie"
 alias djmsg='django-admin makemessages -l fr && django-admin makemessages -l en && python manage.py compilemessages'
+alias djsetenvdev='set -a && source .env.dev && set +a'
+alias djmakemigrations='uv run python manage.py makemigrations'
+alias djmigrate='uv run python manage.py migrate'
+alias djmig='djsetenvdev && djmakemigrations && djmigrate'
 
 
 if [ -f "$HOME/snap/code/214/.local/share/../bin/env" ]; then
