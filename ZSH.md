@@ -47,7 +47,7 @@ alias cdas="cdca && cd audio-splitter"
 alias cdcl="cdca && cd clavis"
 alias cdma="cdca && cd Maestral"
 alias cdcart="cdca && cd cARThographie"
-alias djmsg='django-admin makemessages -l fr && django-admin makemessages -l en && python manage.py compilemessages'
+alias djmsg='UV_CACHE_DIR=.uv-cache uv run python manage.py makemessages -l fr -l en && UV_CACHE_DIR=.uv-cache uv run python manage.py compilemessages'
 alias djsetenvdev='set -a && source .env.dev.migrate && set +a'
 alias djmakemigrations='uv run python manage.py makemigrations'
 alias djmigrate='uv run python manage.py migrate'
