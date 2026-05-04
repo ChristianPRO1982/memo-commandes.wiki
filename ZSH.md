@@ -32,6 +32,7 @@ alias du="docker compose up -d"
 alias ddub="docker compose down --remove-orphans --rmi local && docker compose up -d --build"
 alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 alias dpsa='docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
+alias dcp='docker container prune -f'
 alias pj_prune="docker volume prune && docker image prune && docker system prune"
 alias pj_sql="/home/christianpro1982/sqldeveloper_rpm/opt/sqldeveloper/sqldeveloper.sh"
 
@@ -40,6 +41,7 @@ alias ddupgc="cd /home/christianpro1982/Documents/cARThographie/cARThographie/op
 alias ddublss="docker compose -f compose.yaml -f compose.dev.yaml up --build"
 alias cdca="cd /home/christianpro1982/Documents/cARThographie"
 alias cdls="cdca && cd lyrics-slide-show"
+alias cdbd="cdca && cd BD-creator"
 alias cdam="cdca && cd animation-messe"
 alias cdqe="cdca && cd quiz-engine"
 alias cdbu="cdca && cd blind-up"
