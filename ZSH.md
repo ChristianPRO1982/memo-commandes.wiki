@@ -61,6 +61,10 @@ if [ -f "$HOME/snap/code/214/.local/share/../bin/env" ]; then
     export PATH="$HOME/snap/code/214/.local/bin:$PATH"
 fi
 
-. "$HOME/snap/code/217/.local/share/../bin/env"
+if [ -f "$HOME/snap/code/217/.local/share/../bin/env" ]; then
+    . "$HOME/snap/code/217/.local/share/../bin/env"
+    export PATH="$HOME/snap/code/217/.local/bin:$PATH"
+fi
+
 export PATH="$HOME/.local/bin:$PATH"
 ```
