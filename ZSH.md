@@ -33,7 +33,7 @@ alias ddub="docker compose down --remove-orphans --rmi local && docker compose u
 alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 alias dpsa='docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
 alias dcp='docker container prune -f'
-alias pj_prune="docker volume prune && docker image prune && docker network prune && docker system prune && docker container prune"
+alias pj_prune="docker volume prune -f && docker image prune -f && docker network prune -f && docker system prune -f && docker container prune -f"
 alias pj_sql="/home/christianpro1982/sqldeveloper_rpm/opt/sqldeveloper/sqldeveloper.sh"
 
 # cARThographie
