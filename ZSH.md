@@ -55,7 +55,6 @@ alias djmakemigrations='uv run python manage.py makemigrations'
 alias djmigrate='uv run python manage.py migrate'
 alias djmig='djsetenvdev && djmakemigrations && djmigrate'
 
-
 # YT/DLP
 alias pj_yd_install="sudo snap install --edge yt-dlp"
 alias pj_yd_update="sudo snap refresh --edge yt-dlp"
