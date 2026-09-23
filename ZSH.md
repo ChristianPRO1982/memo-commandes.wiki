@@ -83,8 +83,8 @@ Voir les formats disponibles :
 Télécharger uniquement l'audio :
   yt-dlp -x "URL"
 
-Télécharger en MP3 :
-  yt-dlp -x --audio-format mp3 "URL"
+Télécharger le meilleur audio en MP3 :
+  yt-dlp -f "ba" -x --audio-format mp3 "URL"
 
 Télécharger une playlist :
   yt-dlp "URL_PLAYLIST"
