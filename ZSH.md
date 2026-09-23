@@ -56,6 +56,57 @@ alias djmigrate='uv run python manage.py migrate'
 alias djmig='djsetenvdev && djmakemigrations && djmigrate'
 
 
+# YT/DLP
+alias pj_yd_install="sudo snap install --edge yt-dlp"
+alias pj_yd_update="sudo snap refresh --edge yt-dlp"
+alias pj_yd=""
+
+pj_yd_help() {
+    cat <<'EOF'
+yt-dlp — aide rapide PJ
+=======================
+
+Installation :
+  pj_yd_install
+
+Mise à jour :
+  pj_yd_update
+
+Télécharger une vidéo :
+  yt-dlp "URL"
+
+Télécharger la meilleure qualité :
+  yt-dlp -f "bv*+ba/b" "URL"
+
+Voir les formats disponibles :
+  yt-dlp -F "URL"
+
+Télécharger uniquement l'audio :
+  yt-dlp -x "URL"
+
+Télécharger en MP3 :
+  yt-dlp -x --audio-format mp3 "URL"
+
+Télécharger une playlist :
+  yt-dlp "URL_PLAYLIST"
+
+Ignorer la playlist et prendre seulement la vidéo :
+  yt-dlp --no-playlist "URL"
+
+Choisir le dossier / nom :
+  yt-dlp -o "$HOME/Vidéos/%(title)s.%(ext)s" "URL"
+
+Aide complète :
+  yt-dlp --help
+
+Version :
+  yt-dlp --version
+EOF
+}
+
+
+
+
 if [ -f "$HOME/snap/code/214/.local/share/../bin/env" ]; then
     . "$HOME/snap/code/214/.local/share/../bin/env"
     export PATH="$HOME/snap/code/214/.local/bin:$PATH"
