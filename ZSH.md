@@ -11,14 +11,14 @@ alias pj_upd_dbeaver='sudo snap refresh dbeaver-ce --classic && dbeaver-ce --ver
 
 # UV
 alias uvbm="uv version --bump major" # Create a major version, ex : 1.4.1 => 2.0.0
-alias uvpc="clear && uv run pre-commit run --all-files" # Clear the terminal then run all pre-commit hooks on every file
-alias uvdj="uv run python manage.py runserver" # Start the Django development server using uv environment
-alias uvci="uv run ruff check . && uv run ruff format --check . && uv run pytest -q" # Full CI-like check: lint code, verify formatting, then run tests quietly
+alias uvpc="clear && env -u VIRTUAL_ENV uv run pre-commit run --all-files" # Clear the terminal thenrun all pre-commit hooks on every file
+alias uvdj="env -u VIRTUAL_ENV uv run python manage.py runserver" # Start the Django development server using uv environment
+alias uvci="env -u VIRTUAL_ENV uv run ruff check . && uv run ruff format --check . && uv run pytest -q" # Full CI-like check: lint code, verify formatting, then run tests quietly
 alias uvciqe="uv run ruff check . && uv run ruff format --check . && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run pytest -q" # Same CI check but disable pytest plugin autoload for faster and cleaner test runs
-alias uvcir="uv run ruff check . && uv run ruff format --check ." # CI partial check: lint + formatting verification only (no tests)
-alias uvcic="uv run coverage run -m pytest && uv run coverage report -m" # Run tests with coverage measurement and display missing lines in report
-alias uvcip="uv run pytest" # Run pytest normally (no quiet mode)
-alias uvrf="uv run ruff format ." # Automatically format the entire project using Ruff formatter
+alias uvcir="env -u VIRTUAL_ENV uv run ruff check . && uv run ruff format --check ." # CI partial check: lint + formatting verification only (no tests)
+alias uvcic="env -u VIRTUAL_ENV uv run coverage run -m pytest && uv run coverage report -m" # Run tests with coverage measurement and display missing lines in report
+alias uvcip="env -u VIRTUAL_ENV uv run pytest" # Run pytest normally (no quiet mode)
+alias uvrf="env -u VIRTUAL_ENV uv run ruff format ." # Automatically format the entire project usingRuff formatter
 
 # DOCKER
 alias dd="docker compose down"
