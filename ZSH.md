@@ -10,15 +10,18 @@ alias pj_apt="sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove
 alias pj_upd_dbeaver='sudo snap refresh dbeaver-ce --classic && dbeaver-ce --version'
 
 # UV
+uvr() {
+  env -u VIRTUAL_ENV uv run "$@"
+}
 alias uvbm="uv version --bump major" # Create a major version, ex : 1.4.1 => 2.0.0
-alias uvpc="clear && env -u VIRTUAL_ENV uv run pre-commit run --all-files" # Clear the terminal thenrun all pre-commit hooks on every file
-alias uvdj="env -u VIRTUAL_ENV uv run python manage.py runserver" # Start the Django development server using uv environment
-alias uvci="env -u VIRTUAL_ENV uv run ruff check . && uv run ruff format --check . && uv run pytest -q" # Full CI-like check: lint code, verify formatting, then run tests quietly
+alias uvpc="clear && uvr run pre-commit run --all-files" # Clear the terminal then run all pre-commit hooks on every file
+alias uvdj="uvr run python manage.py runserver" # Start the Django development server using uv environment
+alias uvci="uvr run ruff check . && uv run ruff format --check . && uv run pytest -q" # Full CI-likecheck: lint code, verify formatting, then run tests quietly
 alias uvciqe="uv run ruff check . && uv run ruff format --check . && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run pytest -q" # Same CI check but disable pytest plugin autoload for faster and cleaner test runs
-alias uvcir="env -u VIRTUAL_ENV uv run ruff check . && uv run ruff format --check ." # CI partial check: lint + formatting verification only (no tests)
-alias uvcic="env -u VIRTUAL_ENV uv run coverage run -m pytest && uv run coverage report -m" # Run tests with coverage measurement and display missing lines in report
-alias uvcip="env -u VIRTUAL_ENV uv run pytest" # Run pytest normally (no quiet mode)
-alias uvrf="env -u VIRTUAL_ENV uv run ruff format ." # Automatically format the entire project usingRuff formatter
+alias uvcir="uvr run ruff check . && uv run ruff format --check ." # CI partial check: lint + formatting verification only (no tests)
+alias uvcic="uvr run coverage run -m pytest && uv run coverage report -m" # Run tests with coverage measurement and display missing lines in report
+alias uvcip="uvr run pytest" # Run pytest normally (no quiet mode)
+alias uvrf="uvr run ruff format ." # Automatically format the entire project using Ruff formatter
 
 # DOCKER
 alias dd="docker compose down"
@@ -32,7 +35,26 @@ alias pj_prune="docker system prune -f"
 alias pj_sql="/home/christianpro1982/sqldeveloper_rpm/opt/sqldeveloper/sqldeveloper.sh"
 
 # cARThographie
-export CARTHO_HOME="$HOME/Documents/cARThographie"
+export CARTHO_HOME="$HOME/Documents/projects/perso/cARThographie"
+pyenvinfo() {
+  printf "PWD=%s\n" "$PWD"
+  printf "VIRTUAL_ENV=%s\n" "${VIRTUAL_ENV:-}"
+  printf "SHELL_PYTHON=%s\n" "$(command -v python3)"
+  printf "UV_PYTHON="
+  env -u VIRTUAL_ENV uv run python -c 'import sys; print(sys.executable)'
+}
+
+amenv() {
+  deactivate 2>/dev/null
+  unset VIRTUAL_ENV
+  cd "$CARTHO_HOME/animation-messe" || return
+}
+
+lssenv() {
+  deactivate 2>/dev/null
+  unset VIRTUAL_ENV
+  cd "$CARTHO_HOME/lyrics-slide-show" || return
+}
 alias ddupgc='cd "$CARTHO_HOME/cARThographie/opt/stacks/data/pg-carthographie" && docker compose down && docker compose up -d'
 alias ddublss="docker compose -f compose.yaml -f compose.dev.yaml up --build"
 alias cdca='cd "$CARTHO_HOME"'
@@ -47,10 +69,22 @@ alias cdma='cd "$CARTHO_HOME/Maestral"'
 alias cdcart='cd "$CARTHO_HOME/cARThographie"'
 
 # Django
-alias djmsg='UV_CACHE_DIR=.uv-cache uv run python manage.py makemessages -l fr -l en && UV_CACHE_DIR=.uv-cache uv run python manage.py compilemessages'
-alias djsetenvdev='set -a && source .env.dev.migrate && set +a'
-alias djmakemigrations='uv run python manage.py makemigrations'
-alias djmigrate='uv run python manage.py migrate'
+djsetenvdev() {
+  set -a
+  if [ -f .env.dev ]; then
+    source .env.dev
+  else
+    echo "Aucun fichier .env.dev dans $(pwd)" >&2
+    set +a
+    return 1
+  fi
+  DB_HOST=127.0.0.1
+  DB_CONN_MAX_AGE=0
+  set +a
+}
+alias djmsg='UV_CACHE_DIR=.uv-cache env -u VIRTUAL_ENV uv run python manage.py makemessages -l fr -len && UV_CACHE_DIR=.uv-cache env -u VIRTUAL_ENV uv run python manage.py compilemessages'
+alias djmakemigrations='uvr python manage.py makemigrations'
+alias djmigrate='uvr python manage.py migrate'
 alias djmig='djsetenvdev && djmakemigrations && djmigrate'
 
 # YT/DLP
