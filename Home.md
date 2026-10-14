@@ -7,7 +7,7 @@ GoTo mémo :
 * [$Docker + $Terraform](https://github.com/ChristianPRO1982/memo-commandes/wiki/%C2%A7Docker---%C2%A7Terraform)
 
 Mon PC :
-* [commandes](commandes)
+* [commandes](https://github.com/ChristianPRO1982/memo-commandes/wiki/Commandes)
 
 ZSH : 
 [mon ZSH](https://github.com/ChristianPRO1982/memo-commandes/wiki/ZSH)
