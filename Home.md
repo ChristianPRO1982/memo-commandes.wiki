@@ -6,5 +6,8 @@ GoTo mémo :
 * [§UV](https://github.com/ChristianPRO1982/memo-commandes/wiki/§UV)
 * [$Docker + $Terraform](https://github.com/ChristianPRO1982/memo-commandes/wiki/%C2%A7Docker---%C2%A7Terraform)
 
+Mon PC :
+* [commandes](commandes)
+
 ZSH : 
 [mon ZSH](https://github.com/ChristianPRO1982/memo-commandes/wiki/ZSH)
