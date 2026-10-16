@@ -57,6 +57,7 @@ lssenv() {
 }
 alias ddupgc='cd "$CARTHO_HOME/cARThographie/opt/stacks/data/pg-carthographie" && docker compose down && docker compose up -d'
 alias ddublss="docker compose -f compose.yaml -f compose.dev.yaml up --build"
+alias ddubam="docker compose --env-file .env.dev -f compose.yaml -f compose.dev.yaml -f compose.email.yaml up --build"
 alias cdca='cd "$CARTHO_HOME"'
 alias cdls='cd "$CARTHO_HOME/lyrics-slide-show"'
 alias cdbd='cd "$CARTHO_HOME/BD-creator"'
