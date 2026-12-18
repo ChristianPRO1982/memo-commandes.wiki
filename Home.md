@@ -11,3 +11,6 @@ Mon PC :
 
 ZSH : 
 [mon ZSH](https://github.com/ChristianPRO1982/memo-commandes/wiki/ZSH)
+
+IA SKILLS :
+* [IA SKILLS](https://github.com/ChristianPRO1982/memo-commandes/wiki/IA-SKILLS)
