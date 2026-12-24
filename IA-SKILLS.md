@@ -1,3 +1,7 @@
+## Répertoire
+
+`/home/<votre_utilisateur>/.agents/skills/`
+
 ## interview/SKILL.md
 
 ```
